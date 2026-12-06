@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --color-canvas: #090b0e;
+  --color-panel: #11151c;
+  --color-elevated: #181e28;
+  --color-hairline: #1e2530;
+  --color-accent: #06b6d4;
+  --color-ice: #38bdf8;
+  --color-up: #10b981;
+  --color-down: #f43f5e;
+  --color-muted: #8b949e;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #090b0e;
+  color: #e6edf3;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8b949e;
+}
+
+/* Dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3342 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #232b38;
+  border-radius: 6px;
+  border: 2px solid #11151c;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #2f3a4b;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 1px solid #06b6d4;
+  outline-offset: -1px;
+}
+
+/* Live value delta flashes */
+@keyframes flash-up {
+  from {
+    background-color: rgba(16, 185, 129, 0.45);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+@keyframes flash-down {
+  from {
+    background-color: rgba(244, 63, 94, 0.45);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.flash-up {
+  animation: flash-up 700ms ease-out;
+}
+.flash-down {
+  animation: flash-down 700ms ease-out;
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}

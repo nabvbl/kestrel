@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E2530" stroke-width="0.7" stroke-opacity="0.55"/>
+    </pattern>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#06B6D4"/>
+      <stop offset="0.6" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#06B6D4" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="subtleAmbient" cx="0.24" cy="0.48" r="0.45">
+      <stop offset="0" stop-color="#06B6D4" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="#0D1117"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#subtleAmbient)"/>
+
+  <!-- Subtle memory & pointer telemetry backdrop -->
+  <g font-family="JetBrains Mono, Cascadia Mono, Consolas, monospace" font-size="13" fill="#8B949E" opacity="0.22" text-anchor="end">
+    <text x="1200" y="130">0x7FF6A1204000  +0x00  48 8B 05 E2  i32: 1000</text>
+    <text x="1200" y="158">0x7FF6A1204004  +0x04  32 00 00 00  i32: 50</text>
+    <text x="1200" y="186">0x7FF6A1204008  +0x08  C4 09 00 00  i64: 2500</text>
+    <text x="1200" y="214">0x7FF6A1204010  +0x10  00 00 C8 42  f32: 100.0</text>
+    <text x="1200" y="458" fill="#38BDF8" opacity="0.75">"game.exe"+0x01A4F0 -&gt; +0x18 -&gt; +0x40</text>
+    <text x="1200" y="486">MEM_COMMIT | PAGE_READWRITE | x86_64-pc-windows-msvc</text>
+  </g>
+
+  <!-- Official Kestrel Variant B Emblem (exact 64x64 viewBox geometry, scaled 3.0x -> 192x192) -->
+  <g transform="translate(116, 224) scale(3.0)">
+    <path d="M8 10 L29 21 L29 31 L17 25 L29 40 L29 49 L8 19 L22 57 L37 40 L48 25 L59 18 L52 33 L39 45 L22 62 L22 45 L39 30 L46 26 L30 27 Z" fill="#E6EDF3"/>
+    <path d="M8 19 L29 32 L29 40 L17 31 L22 57 Z" fill="#06B6D4"/>
+  </g>
+
+  <rect x="348" y="220" width="2" height="200" fill="#06B6D4" opacity="0.65"/>
+
+  <text x="384" y="294" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="76" font-weight="700" letter-spacing="12" fill="#E6EDF3">KESTREL</text>
+  <rect x="384" y="318" width="520" height="2" fill="url(#accentLine)"/>
+  <text x="384" y="362" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="400" letter-spacing="0.4" fill="#8B949E">High-Throughput 64-Bit Memory Analysis &amp; Struct Dissection Suite</text>
+
+  <!-- Tech pills -->
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="13" fill="#38BDF8">
+    <rect x="384" y="392" width="84" height="28" rx="6" fill="#11151C" stroke="#1E2530"/>
+    <text x="426" y="410" text-anchor="middle">Rust</text>
+    <rect x="478" y="392" width="104" height="28" rx="6" fill="#11151C" stroke="#1E2530"/>
+    <text x="530" y="410" text-anchor="middle">Tauri v2</text>
+    <rect x="592" y="392" width="114" height="28" rx="6" fill="#11151C" stroke="#1E2530"/>
+    <text x="649" y="410" text-anchor="middle">Win32 x64</text>
+    <rect x="716" y="392" width="128" height="28" rx="6" fill="#11151C" stroke="#1E2530"/>
+    <text x="780" y="410" text-anchor="middle">React 19</text>
+  </g>
+</svg>
