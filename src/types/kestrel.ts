@@ -51,6 +51,27 @@ export interface KestrelSettings {
   scanMemMapped: boolean;
   hexBytesPerRow: number;
   pauseHotkey: string;
+  aiBaseUrl: string;
+  aiApiKey: string;
+  aiModel: string;
+}
+
+export interface CopilotChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ToolStepEvent {
+  step: number;
+  tool: string;
+  status: "running" | "done" | "error";
+  detail: string;
+}
+
+export interface CopilotResponse {
+  reply: string;
+  ocrText: string | null;
+  toolSteps: ToolStepEvent[];
 }
 
 export interface ScanSummary {

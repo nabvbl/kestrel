@@ -15,6 +15,9 @@ pub struct KestrelSettings {
     pub scan_mem_mapped: bool,
     pub hex_bytes_per_row: usize,
     pub pause_hotkey: String,
+    pub ai_base_url: String,
+    pub ai_api_key: String,
+    pub ai_model: String,
 }
 
 impl Default for KestrelSettings {
@@ -28,6 +31,9 @@ impl Default for KestrelSettings {
             scan_mem_mapped: false,
             hex_bytes_per_row: 16,
             pause_hotkey: "F9".to_string(),
+            ai_base_url: "https://api.openai.com/v1".to_string(),
+            ai_api_key: String::new(),
+            ai_model: "gpt-4o-mini".to_string(),
         }
     }
 }

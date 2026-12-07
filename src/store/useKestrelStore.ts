@@ -34,6 +34,9 @@ export const DEFAULT_SETTINGS: KestrelSettings = {
   scanMemMapped: false,
   hexBytesPerRow: 16,
   pauseHotkey: "F9",
+  aiBaseUrl: "https://api.openai.com/v1",
+  aiApiKey: "",
+  aiModel: "gpt-4o-mini",
 };
 
 export interface Flash {
@@ -90,13 +93,17 @@ interface KestrelState {
   masterFreeze: boolean;
   watchCounter: number;
   pointerTargetWatchId: string | null;
-  // settings & notices
+  // settings, copilot & notices
   settings: KestrelSettings;
   settingsOpen: boolean;
+  copilotOpen: boolean;
   notice: string | null;
 
   setPalette: (open: boolean) => void;
   setSettingsOpen: (open: boolean) => void;
+  setCopilotOpen: (open: boolean) => void;
+  setWatchFromCopilot: (entries: WatchEntry[]) => void;
+  setScanFromCopilot: (scanId: string, total: number, elapsedMs: number) => void;
   setPointerTargetWatchId: (id: string | null) => void;
   setInspectorTab: (tab: InspectorTab) => void;
   jumpToHex: (address: number) => void;
@@ -192,10 +199,15 @@ export const useKestrelStore = create<KestrelState>((set, get) => {
     pointerTargetWatchId: null,
     settings: DEFAULT_SETTINGS,
     settingsOpen: false,
+    copilotOpen: false,
     notice: null,
 
     setPalette: (open) => set({ paletteOpen: open }),
     setSettingsOpen: (open) => set({ settingsOpen: open }),
+    setCopilotOpen: (open) => set({ copilotOpen: open }),
+    setWatchFromCopilot: (entries) => set({ watch: entries }),
+    setScanFromCopilot: (scanId, total, elapsedMs) =>
+      clearScanView({ scanId, total, elapsedMs, truncated: false, regions: 0 }, true),
     setPointerTargetWatchId: (id) => set({ pointerTargetWatchId: id }),
     setInspectorTab: (tab) => set({ inspectorTab: tab }),
     setNotice: (msg) => set({ notice: msg }),

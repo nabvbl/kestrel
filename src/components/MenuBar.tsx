@@ -10,6 +10,7 @@ import {
   Save,
   Settings,
   Snowflake,
+  Sparkles,
   X,
 } from "lucide-react";
 import { useKestrelStore } from "../store/useKestrelStore";
@@ -29,6 +30,8 @@ export default function MenuBar() {
   const setInspectorTab = useKestrelStore((s) => s.setInspectorTab);
   const setMasterFreeze = useKestrelStore((s) => s.setMasterFreeze);
   const setSettingsOpen = useKestrelStore((s) => s.setSettingsOpen);
+  const copilotOpen = useKestrelStore((s) => s.copilotOpen);
+  const setCopilotOpen = useKestrelStore((s) => s.setCopilotOpen);
   const setPointerTargetWatchId = useKestrelStore((s) => s.setPointerTargetWatchId);
   const saveProfile = useKestrelStore((s) => s.saveProfile);
   const loadProfile = useKestrelStore((s) => s.loadProfile);
@@ -356,6 +359,19 @@ export default function MenuBar() {
                 }`}
               />
             </span>
+          </button>
+
+          <button
+            onClick={() => setCopilotOpen(!copilotOpen)}
+            title="Toggle AI & Vision OCR Copilot"
+            className={`flex items-center gap-1.5 h-[26px] px-2.5 rounded border text-[11px] transition-colors ${
+              copilotOpen
+                ? "bg-accent/20 border-accent/60 text-accent"
+                : "bg-canvas/70 border-hairline text-muted hover:text-[#E6EDF3] hover:border-accent/50"
+            }`}
+          >
+            <Sparkles size={12} className="text-accent" />
+            <span>AI Copilot</span>
           </button>
 
           <button

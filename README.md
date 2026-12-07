@@ -37,7 +37,7 @@
 | **Data Types** | Simultaneous `All Types` scan mode plus `Int32`, `Int64`, `Float`, and `Double` parsing and formatting | Implemented |
 | **Search Engine** | Paginated IPC result streaming (`get_scan_page`), multi-level ASLR pointer scanner, and dynamic chain resolver | Implemented |
 | **Workspace Profiles** | `.kestrel` JSON trainer profile save/load with automatic pointer chain re-resolution on attach | Implemented |
-| **AI Copilot** | Natural-language memory analysis assistant | Planned |
+| **AI Copilot** | OpenAI-compatible tool-calling assistant with native Windows HUD OCR capture and automated struct labeling | Implemented |
 
 ---
 
@@ -205,4 +205,4 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 
 ## License
 
-No open-source license file has been added to this repository yet. All rights reserved by the repository owner until a license is specified.
+Licensed under the [MIT License](LICENSE).

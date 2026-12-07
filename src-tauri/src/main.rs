@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod ai;
 mod project;
 mod scanner;
 mod settings;
@@ -378,6 +379,16 @@ fn update_settings(
     Ok(new_settings)
 }
 
+#[tauri::command]
+async fn copilot_chat(
+    app: AppHandle,
+    state: Shared<'_>,
+    messages: Vec<ai::copilot::ChatMessage>,
+    auto_capture_hud: bool,
+) -> Result<ai::copilot::CopilotResponse, String> {
+    ai::copilot::copilot_chat(app, state.inner().clone(), messages, auto_capture_hud).await
+}
+
 fn main() {
     if let Err(e) = win32::process::enable_debug_privilege() {
         eprintln!("[kestrel] warning: {e}");
@@ -415,6 +426,7 @@ fn main() {
             get_settings,
             update_settings,
             read_memory_chunk,
+            copilot_chat,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Kestrel");

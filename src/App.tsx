@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import CopilotDrawer from "./components/CopilotDrawer";
 import InspectorPane from "./components/InspectorPane";
 import MenuBar from "./components/MenuBar";
 import PointerScannerModal from "./components/PointerScannerModal";
@@ -68,11 +69,16 @@ export default function App() {
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col select-none bg-[#090B0E] text-[#E6EDF3]">
       <MenuBar />
-      <main className="flex-1 min-h-0 flex">
-        <ScannerPane />
-        <InspectorPane />
-      </main>
-      <WatchDock heightPct={dockPct} onResizeStart={onResizeStart} />
+      <div className="flex-1 min-h-0 flex">
+        <div className="flex-1 min-w-0 min-h-0 flex flex-col">
+          <main className="flex-1 min-h-0 flex">
+            <ScannerPane />
+            <InspectorPane />
+          </main>
+          <WatchDock heightPct={dockPct} onResizeStart={onResizeStart} />
+        </div>
+        <CopilotDrawer />
+      </div>
       <StatusBar />
       <ProcessPalette />
       <PointerScannerModal />

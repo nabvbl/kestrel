@@ -11,6 +11,8 @@ export default function TopCommandBar() {
   const setPalette = useKestrelStore((s) => s.setPalette);
   const saveProfile = useKestrelStore((s) => s.saveProfile);
   const loadProfile = useKestrelStore((s) => s.loadProfile);
+  const copilotOpen = useKestrelStore((s) => s.copilotOpen);
+  const setCopilotOpen = useKestrelStore((s) => s.setCopilotOpen);
   const [aboutOpen, setAboutOpen] = useState(false);
 
   useEffect(() => {
@@ -114,14 +116,18 @@ export default function TopCommandBar() {
             />
           </span>
         </button>
-        <div
-          className="flex items-center gap-1.5 h-6 px-2.5 rounded-full border border-dashed border-hairline text-muted/70"
-          title="Planned for Stage 2"
+        <button
+          onClick={() => setCopilotOpen(!copilotOpen)}
+          className={`flex items-center gap-1.5 h-6 px-2.5 rounded-full border text-[11px] transition-colors ${
+            copilotOpen
+              ? "bg-accent/20 border-accent/60 text-accent"
+              : "border-hairline text-muted hover:text-[#E6EDF3] hover:border-accent/50"
+          }`}
+          title="Toggle AI & Vision OCR Copilot"
         >
-          <Sparkles size={11} />
+          <Sparkles size={11} className="text-accent" />
           <span>AI Copilot</span>
-          <span className="text-[9px] uppercase tracking-wider">Stage 2</span>
-        </div>
+        </button>
         <button
           onClick={() => setAboutOpen(true)}
           title="About Kestrel"

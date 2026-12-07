@@ -3,7 +3,7 @@ import { Settings, X } from "lucide-react";
 import { useKestrelStore } from "../store/useKestrelStore";
 import type { KestrelSettings } from "../types/kestrel";
 
-type SettingsTab = "scanner" | "freezer" | "regions";
+type SettingsTab = "scanner" | "freezer" | "regions" | "copilot";
 
 export default function SettingsModal() {
   const open = useKestrelStore((s) => s.settingsOpen);
@@ -51,6 +51,7 @@ export default function SettingsModal() {
               { id: "scanner", label: "Scanner" },
               { id: "freezer", label: "Freezer & Performance" },
               { id: "regions", label: "Memory Regions" },
+              { id: "copilot", label: "AI Copilot" },
             ] as const
           ).map((t) => (
             <button
@@ -199,6 +200,50 @@ export default function SettingsModal() {
                   checked={draft.scanMemMapped}
                   onChange={(e) => setDraft({ ...draft, scanMemMapped: e.target.checked })}
                   className="w-4 h-4 accent-[#06B6D4]"
+                />
+              </label>
+            </div>
+          )}
+
+          {tab === "copilot" && (
+            <div className="space-y-3.5">
+              <label className="block space-y-1">
+                <div className="font-medium">OpenAI-Compatible Base URL</div>
+                <div className="text-[11px] text-muted">
+                  Endpoint root for <code className="num text-[#E6EDF3]">/chat/completions</code> (e.g. OpenAI, Ollama, LM Studio, OpenRouter).
+                </div>
+                <input
+                  type="url"
+                  value={draft.aiBaseUrl}
+                  onChange={(e) => setDraft({ ...draft, aiBaseUrl: e.target.value })}
+                  placeholder="https://api.openai.com/v1"
+                  className="num w-full h-8 px-2.5 rounded bg-canvas border border-hairline text-[12px] text-[#E6EDF3] focus:outline-none focus:border-accent"
+                />
+              </label>
+
+              <label className="block space-y-1">
+                <div className="font-medium">API Key</div>
+                <div className="text-[11px] text-muted">
+                  Stored locally in <code className="num text-[#E6EDF3]">kestrel_settings.json</code>. Leave blank for local unauthenticated endpoints.
+                </div>
+                <input
+                  type="password"
+                  value={draft.aiApiKey}
+                  onChange={(e) => setDraft({ ...draft, aiApiKey: e.target.value })}
+                  placeholder="sk-..."
+                  autoComplete="off"
+                  className="num w-full h-8 px-2.5 rounded bg-canvas border border-hairline text-[12px] text-[#E6EDF3] focus:outline-none focus:border-accent"
+                />
+              </label>
+
+              <label className="block space-y-1">
+                <div className="font-medium">Model Name</div>
+                <input
+                  type="text"
+                  value={draft.aiModel}
+                  onChange={(e) => setDraft({ ...draft, aiModel: e.target.value })}
+                  placeholder="gpt-4o-mini"
+                  className="num w-full h-8 px-2.5 rounded bg-canvas border border-hairline text-[12px] text-[#E6EDF3] focus:outline-none focus:border-accent"
                 />
               </label>
             </div>
