@@ -29,10 +29,10 @@
 ## Demo
 
 <div align="center">
-  <a href="public/brand/kestrel-demo.mp4">
+  <a href="https://github.com/nabvbl/kestrel/raw/main/public/brand/kestrel-demo.mp4">
     <img src="public/brand/kestrel-demo.webp" alt="Kestrel — Real-Time Memory Engine Demo" width="100%" />
   </a>
-  <p><em>Attach &amp; Multi-Core Scan &rarr; Delta Refinement &rarr; Struct Peek &amp; 25ms Freeze &rarr; Live Memory Locked (<a href="public/brand/kestrel-demo.mp4">Watch 60fps MP4</a>)</em></p>
+  <p><em>Attach &amp; Multi-Core Scan &rarr; Delta Refinement &rarr; Struct Peek &amp; 25ms Freeze &rarr; Live Memory Locked (<a href="https://github.com/nabvbl/kestrel/raw/main/public/brand/kestrel-demo.mp4">Watch 60fps MP4</a>)</em></p>
 </div>
 
 ## Feature Dashboard
