@@ -26,6 +26,15 @@
 
 **Kestrel** is a native Windows (`x86_64-pc-windows-msvc`) reverse-engineering workstation built with a **Rust + Tauri v2** backend and a **React 19 + TypeScript** interface. It pairs direct Win32 virtual memory APIs (`VirtualQueryEx`, `ReadProcessMemory`, `WriteProcessMemory`) and `rayon` multi-core scanning with a dense, zero-scroll 3-zone desktop UI.
 
+## Demo
+
+<div align="center">
+  <a href="public/brand/kestrel-demo.mp4">
+    <img src="public/brand/kestrel-demo.webp" alt="Kestrel — Real-Time Memory Engine Demo" width="100%" />
+  </a>
+  <p><em>Attach &amp; Multi-Core Scan &rarr; Delta Refinement &rarr; Struct Peek &amp; 25ms Freeze &rarr; Live Memory Locked (<a href="public/brand/kestrel-demo.mp4">Watch 60fps MP4</a>)</em></p>
+</div>
+
 ## Feature Dashboard
 
 | Component | Description | Status |
